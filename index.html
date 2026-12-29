@@ -35,7 +35,7 @@ button{cursor:pointer;border:0;min-height:44px;touch-action:manipulation}
 #boy.rise>div{animation:rise .8s}@keyframes rise{from{transform:translateY(42%)}}
 #boy.come>div{animation:come 1s}@keyframes come{from{transform:translateX(-90%) rotate(-3deg)}}
 #boy.start>div{animation:startle .35s}@keyframes startle{40%{transform:translateY(-1px) scale(1.05)}}
-#boy.go>div{animation:goaway 1.6s forwards}@keyframes goaway{to{transform:translate(30%,-3%) scale(.55);opacity:0}}
+#away{position:absolute;inset:0;pointer-events:none;overflow:hidden}#away img{position:absolute;width:auto;transform-origin:50% 98%;filter:sepia(.28) brightness(.95)}#away i{position:absolute;transform-origin:50% 0;transform:translate(-50%,-2%) skewX(-16deg);background:linear-gradient(#2a2226a0,#2a222600);clip-path:polygon(24% 0,76% 0,92% 100%,8% 100%);filter:blur(5px)}
 #bg{transition:none;overflow:hidden}#bg img{opacity:0;transition:opacity .55s}#bg img.in{opacity:1}#bg img.fast{transition-duration:.14s}#bg img.pan{animation:pan 16s ease-in-out infinite alternate}@keyframes pan{from{transform:scale(1.03)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
 #pass{position:absolute;inset:0;overflow:hidden;pointer-events:none}#pass>div{position:absolute;left:0;aspect-ratio:800/2490;top:46%;width:100%;margin-top:-50.4%;transform-origin:50% 16.2%;will-change:transform}#pass>div>img{position:absolute;left:0;top:0;width:100%}
 #pass .girl{position:absolute;top:auto;margin:0;right:-31%;left:auto;bottom:-7%;width:98%;transition:transform 1s,opacity .8s}#pass .girl.off{transform:translateX(70%);opacity:0}
@@ -114,7 +114,7 @@ button.ok{background:var(--candy)!important;opacity:1!important}button.no{backgr
 #slip.wig .fold{animation:wig 1.1s ease-in-out infinite}@keyframes wig{0%,60%,100%{transform:none}70%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}90%{transform:rotate(-2deg)}}
 #slip .open{inset:0;padding:44px 26px 24px 34px;transform:scale(.42,.35);opacity:0;text-align:left;color:#2c3a5e;background:linear-gradient(90deg,#0000 49.7%,#a89c8233 50%,#fff5 50.6%,#0000 52%),linear-gradient(#0000 49.7%,#a89c8233 50%,#fff5 50.6%,#0000 52%),linear-gradient(90deg,#0000 28px,#d98b8b66 28px 29.5px,#0000 29.5px),repeating-linear-gradient(#0000 0 35px,#8fb0c866 35px 36.5px),linear-gradient(135deg,#fffdf4,#f1ead8);clip-path:polygon(0 1%,6% 0,13% 1.4%,21% .2%,30% 1.6%,41% .3%,52% 1.5%,63% 0,74% 1.4%,86% .2%,100% 1%,99.4% 99%,50% 100%,.6% 99%)}
 #slip.un .open{transform:none;opacity:1}#slip.un .fold{transform:scale(1.9);opacity:0}#slip .l{display:block;white-space:pre-line;font-size:24px;line-height:36px;font-weight:400}#slip .l.he{rotate:-1.2deg}#slip .l.me{color:#7a3340;text-align:right;margin-top:36px;rotate:1deg}#slip .l.he+.l.me{margin-top:22px}#slip .dd{position:absolute;right:20px;bottom:16px;width:44px;opacity:.75}
-#txt,.cap,.bub{text-wrap:pretty}
+#txt,.cap,.bub{text-wrap:pretty}#opts button,#msgs p,#ct button{text-wrap:balance}
 #opts button.keep{background:#27333ae8;color:#f4eee1}
 </style>
 <div id="vhs" aria-hidden="true"><b id="rec">REC</b><b id="tc"></b><i></i></div>
@@ -124,16 +124,20 @@ button.ok{background:var(--candy)!important;opacity:1!important}button.no{backgr
 
 <style>
 .scr{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;padding:calc(26px + var(--t)) 24px calc(20px + var(--b));overflow:auto}
-#title{justify-content:flex-end;background:linear-gradient(#0000 45%,#27333ae6 78%)}
-#title h1{position:absolute;top:calc(30px + var(--t));left:30px;margin:0;color:#fffbe9;font-weight:700;text-shadow:0 2px 10px #1a2226b0}
-#title h1 b{display:flex;align-items:center;gap:12px;font:400 74px/.8 VT323,ui-monospace,monospace}#title h1 b::before{content:"";width:24px;height:24px;border-radius:50%;background:#d9443c;animation:pu 2s infinite}
-#title h1 span{display:block;margin:18px 0 0 2px;font-size:42px;line-height:1.12;writing-mode:vertical-rl;letter-spacing:.08em}
+#title{justify-content:flex-end;padding:calc(20px + var(--t)) 0 calc(18px + var(--b));background:linear-gradient(#10161a99,#10161a00 20%,#10161a00 38%,#10161ae0 66%,#0d1215)}
+#title .osd{position:absolute;top:calc(22px + var(--t));left:26px;right:26px;display:flex;justify-content:space-between;font:400 24px/1 VT323,ui-monospace,monospace;color:#fffbe9;text-shadow:1px 1px 0 #1a2226c0;letter-spacing:.04em}
+#title .osd span{display:flex;align-items:center;gap:9px}#title .osd .r::before{content:"";width:13px;height:13px;border-radius:50%;background:#e0473c;animation:pu 2s infinite}
+#title .bat{width:34px;height:15px;border:2px solid currentColor;position:relative;background:linear-gradient(90deg,currentColor 0 7px,#0000 7px 10px,currentColor 10px 17px,#0000 17px) 2px 2px/26px 7px no-repeat}#title .bat::after{content:"";position:absolute;right:-6px;top:2px;width:3px;height:7px;background:currentColor}
+#title h1{position:absolute;top:calc(66px + var(--t));left:26px;margin:0;color:#fffbe9;font-weight:700;font-size:50px;line-height:1.05;writing-mode:vertical-rl;letter-spacing:.1em;text-shadow:0 2px 10px #1a2226b0}
+#title .tape{display:flex;align-items:baseline;justify-content:space-between;padding:0 24px 6px;color:#fffbe9;font:400 21px/1.2 VT323,ui-monospace,monospace;letter-spacing:.04em}
 .vf{position:absolute;inset:calc(16px + var(--t)) 16px calc(12px + var(--b));pointer-events:none;--c:#fffbe9b0;background:linear-gradient(var(--c),var(--c)) 0 0/26px 2px,linear-gradient(var(--c),var(--c)) 0 0/2px 26px,linear-gradient(var(--c),var(--c)) 100% 0/26px 2px,linear-gradient(var(--c),var(--c)) 100% 0/2px 26px;background-repeat:no-repeat}
 #stage:has(#title:not([hidden])) #vhs b{display:none}
-.main{background:var(--candy);color:#0c2a17;border-radius:26px;font-weight:700;padding:12px 20px;font-size:19px;width:100%}
+.main{background:var(--paper);color:#20292e;border-radius:3px;font-weight:700;padding:12px 20px;font-size:19px;width:100%}
 .sub{background:none;color:#fff;margin-top:6px;width:100%}
-.names{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;color:#fff;font-size:15px}
-.names input{width:100%;height:46px;border:0;border-radius:12px;background:var(--paper);color:var(--ink);padding:0 14px;font-size:17px}
+.names{display:flex;align-items:center;gap:8px;margin:12px 24px 12px;padding:3px 12px 3px 0;height:48px;background:linear-gradient(90deg,#b9473f 0 9px,#0000 9px),linear-gradient(#0000 calc(100% - 11px),#8fa6b088 calc(100% - 11px) calc(100% - 10px),#0000 calc(100% - 10px)),#efe7d3;color:#3a4247;box-shadow:0 2px 6px #0006}
+.names small{padding-left:20px;font-size:14px;color:#5d6569;flex:none}.names label{flex:1;display:block}.names em{font-style:normal;flex:none;color:#b9473f}
+.names input{width:100%;height:42px;border:0;border-radius:0;background:none;color:#26343f;padding:0 2px;font-size:20px;font-weight:700;text-align:center}
+#go{display:flex;align-items:center;justify-content:center;gap:14px;width:auto;margin:0 24px;flex:none}#go i{width:0;height:0;border-left:15px solid #b9473f;border-top:9px solid #0000;border-bottom:9px solid #0000}
 #end,#log{background:var(--deep);color:#eef7ee}
 #end h2,#log h2{font-size:32px;line-height:1.2;margin:0 0 10px}
 #jar{width:190px;align-self:center;flex:none}
@@ -145,7 +149,12 @@ button.ok{background:var(--candy)!important;opacity:1!important}button.no{backgr
 #gum{position:absolute;left:50%;width:210px;height:210px;margin-left:-105px;top:53%;background:none;padding:0;transition:top .7s,transform .7s;filter:drop-shadow(0 10px 8px #27333a44)}
 #gum svg{width:100%}
 #gum.his{top:45%;transform:scale(.55)}
-#chaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}#chaps button{background:#f4eee122;color:#fff;border-radius:12px;font-size:15px;padding:6px 2px;line-height:1.3}
+#chaps{display:flex;gap:10px;overflow-x:auto;padding:2px 24px 4px;scroll-snap-type:x proximity;scroll-padding:24px;scrollbar-width:none;flex:none}#chaps::-webkit-scrollbar{display:none}
+#chaps button{flex:none;width:124px;padding:0;background:none;color:#fffbe9;text-align:left;scroll-snap-align:start;line-height:1.35}
+#chaps .th{display:block;position:relative;height:93px;overflow:hidden;background:#222 center 62%/cover;outline:1px solid #fffbe955;outline-offset:-1px}#chaps button:active .th{outline:3px solid #fffbe9;outline-offset:-3px}
+#chaps .th img{position:absolute;width:104%;left:-2%;top:-5%}#chaps .th.w img{width:42%;left:29%;top:12%}
+#chaps .th::after{content:attr(data-t);position:absolute;inset:0;padding:5px 7px;display:flex;align-items:flex-end;justify-content:flex-end;font:400 17px/1 VT323,ui-monospace,monospace;color:#fff8d8;text-shadow:1px 1px 0 #0009;background:repeating-linear-gradient(#0000 0 2px,#10181c26 2px 4px),linear-gradient(#0000 60%,#0007)}
+#chaps small{display:block;margin-top:5px;font:400 16px/1.1 VT323,"LXGW WenKai TC",monospace;color:#d6cfb8}#chaps strong{display:block;font-size:17px;font-weight:700}
 #chat{position:absolute;inset:0;z-index:3;background:#d9d8cb;display:flex;flex-direction:column;padding:calc(60px + var(--t)) 14px calc(20px + var(--b));cursor:pointer}
 #chat h3{margin:0 0 8px;font-size:18px;text-align:center}#msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:6px 0}#msgs p{margin:0;max-width:78%;padding:9px 15px;border-radius:18px;background:#f4eee1;align-self:flex-start;line-height:1.5}#msgs p.me{background:var(--deep);color:#fff;align-self:flex-end}#msgs>*{flex:none}#msgs figure{margin:0;width:min(62%,250px);align-self:flex-end;border-radius:18px;overflow:hidden;position:relative;aspect-ratio:4/5;background:#2a2f36;box-shadow:0 2px 8px #27333a33}#msgs figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#msgs figure.nod img+img{animation:lnod 1.5s steps(1) infinite}@keyframes lnod{0%,100%{opacity:0}30%{opacity:1}55%{opacity:0}70%{opacity:1}90%{opacity:0}}#msgs p.n{background:none;align-self:center;font-size:15px;color:#4c5759;text-align:center;max-width:95%}
 #ct{display:grid;gap:8px;min-height:52px;align-content:end;text-align:center;font-size:15px;color:#4c5759}#ct button{background:#f4eee1;color:var(--ink);border-radius:16px;font-size:17px;padding:8px 14px;box-shadow:0 3px 0 #27333a33}#ct button:disabled{text-decoration:line-through;opacity:.5}
@@ -162,10 +171,12 @@ button.ok{background:var(--candy)!important;opacity:1!important}button.no{backgr
 #gauge{inset:64px auto auto 50%;height:auto;width:92px;margin-left:-46px}
 </style>
 <section id="title" class="scr">
-<h1 aria-label="REC：那年的你"><b>REC</b><span>那年的你</span></h1><i class="vf"></i>
-<div class="names"><label>我的名字<input id="nMe" maxlength="6" autocomplete="off"></label><label>他的名字<input id="nHe" maxlength="6" autocomplete="off"></label></div>
-<button class="main" id="go">從那個夢開始</button>
+<div class="osd" aria-hidden="true"><span class="r">REC</span><span>SP<i class="bat"></i></span></div>
+<h1 aria-label="REC：那年的你">那年的你</h1>
+<div class="tape"><span>INDEX</span><span>TAPE 1/1</span></div>
 <div id="chaps"></div>
+<div class="names"><small>主演</small><label><input id="nMe" maxlength="6" autocomplete="off" aria-label="我的名字"></label><em>＆</em><label><input id="nHe" maxlength="6" autocomplete="off" aria-label="他的名字"></label></div>
+<button class="main" id="go"><i></i>從那個夢開始</button>
 </section>
 <section id="end" class="scr" hidden>
 <h2 id="eh"></h2><p id="ep" style="margin:0"></p>
@@ -251,7 +262,7 @@ say('','（我沒有回頭。\n所以有些事，我很久以後才知道。）'
 ['把紙條壓在課本下，假裝沒看到','是，我也在看你。',[{boy:'read',near:1},{red:1},say('','他一直等，一直等。\n等到耳朵都紅了。'),{near:0},{boy:'sad'},say('','他慢慢把頭轉回去。\n（那張紙條，我後來夾在課本裡一整年。）')]]]},
 {boy:'surp',act:'start'},say('主任','左邊那個！\n你們剛剛在傳什麼？！'),say('','教室瞬間安靜。\n主任站在後門，不知道站了多久。'),say('','我的手心全是汗。\n{他}站了起來。'),{boy:'talk',act:'rise'},say('{他}','報告主任！是我寫的。\n我……我在問數學公式！'),say('主任','去走廊站著！'),{boy:'wink',near:1},say('','他經過我桌子旁邊的時候，\n偷偷對我眨了一下眼睛。'),{near:0},{boy:0},{bg:'hall'},{boy:'back'},say('','他站在走廊上，背對著教室。\n站得很直，像真的在反省。'),{boy:'hush'},say('','然後他回過頭，對我比了一個「噓」。'),
 {boy:0},{bg:'gate'},say('','放學。天空是橘色的。'),say('','我在校門口慢慢地走，\n走得比平常慢很多。'),{boy:'wave',act:'come'},say('{他}','{我}——！\n等一下！'),say('','（他記得我的名字……\n他記得！）'),{boy:'talk'},say('{他}','手……手給我一下。'),{boy:'offer'},say('','他攤開手。'),{boy:'smile'},{item:'gum'},say('','一顆綠色的愛心軟糖，落在我手心。'),say('{他}','福利社最後一顆綠色的！\n我用跑的才搶到。'),{item:0},{boy:'neck'},say('{他}','妳緊張的時候，都會一直玩手指。\n以後緊張，就吃這個。'),say('','（……原來他整節課，都有看到。）'),
-{ask:[['「為什麼是愛心？」',0,[say('我','為什麼是愛心？'),{boy:'shyc'},say('{他}','因、因為……\n它剛好長這樣啊！！'),{boy:'wave',act:'go'},say('','他說完就跑了，跑了幾步又回頭揮手。')]],
+{ask:[['「為什麼是愛心？」',0,[say('我','為什麼是愛心？'),{boy:'shyc'},say('{他}','因、因為……\n它剛好長這樣啊！！'),{boy:'wave'},say('{他}','我、我先走了！\n明天見！'),{away:1},say('','他說完就跑了。\n背影越來越小，耳朵一路都是紅的。')]],
 ['「那一人一半。」',0,[say('我','那一人一半。'),{boy:'smile'},say('{他}','妳先咬！\n大的那半給妳。')]],
 ['握緊軟糖，只點了點頭','今天很開心，因為你。',[{boy:'shy'},say('{他}','那……明天見？\n一定要來喔！'),say('','我點點頭。\n（其實我想說的，比點頭多很多。）')]]]},
 {item:0},{boy:0},say('','（那時候我十六歲，\n以為明天見是一件很簡單的事。）'),say('','（我不知道，這顆糖的味道，\n我會記得十幾年。）'),{end:1}];
@@ -298,13 +309,22 @@ const chapters=[prologue,one,two,three,summer,five,four],cn=['序章','第一章
 /* ---------- 引擎 ---------- */
 addEventListener('pointerdown',e=>{const b=e.target.closest('button,#box,#chat');if(!b||b.disabled)return;const S=$('stage'),q=S.getBoundingClientRect(),i=document.createElement('span');i.className='rip';i.style.left=e.clientX-q.left+'px';i.style.top=e.clientY-q.top+'px';if(b.id=='box'||b.id=='chat')i.style.scale='.6';S.append(i);later(()=>i.remove(),460);if(b.tagName=='BUTTON')try{navigator.vibrate?.(14)}catch{}},{passive:true});
 const mc=document.createElement('canvas').getContext('2d');
-const flow=(el,t)=>{const c=getComputedStyle(el),w=el.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-2;if(w<60||!t.includes('\n'))return t;mc.font=c.fontWeight+' '+c.fontSize+' '+c.fontFamily;const W=x=>mc.measureText(x).width,L=t.split('\n'),o=[L[0]];for(const x of L.slice(1)){const a=o[o.length-1];if(!(/^[「（]/.test(x)&&/[」）]$/.test(a))&&W(a+x)<=w)o[o.length-1]=a+x;else o.push(x)}return o.join('\n')};
+const flow=(el,t)=>{const one=el.id=='txt'||el.matches('.cap,.bub');if(one)el.style.fontSize='';const c=getComputedStyle(el),w=el.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-3;if(w<60)return t;mc.font=c.fontWeight+' '+c.fontSize+' '+c.fontFamily;const W=x=>mc.measureText(x).width,o=[];
+  for(const x of t.split('\n')){const a=o[o.length-1];if(a&&!(/^[「（]/.test(x)&&/[」）]$/.test(a))&&W(a+x)<=w)o[o.length-1]=a+x;else o.push(x)}
+  const k=w/Math.max(...o.map(W));if(k>=1)return o.join('\n');
+  if(one&&k>=.86){el.style.fontSize=(parseFloat(c.fontSize)*k*.995).toFixed(2)+'px';return o.join('\n')}
+  /* 差太多才拆行：優先拆在標點後面，兩行長度盡量接近 */
+  const cut=x=>{if(W(x)<=w)return[x];let b=0,bs=1e9;const n=Math.ceil(W(x)/w),T=W(x)/n,ws=new Set;try{for(const g of new Intl.Segmenter('zh',{granularity:'word'}).segment(x))ws.add(g.index)}catch{}
+    for(let i=2;i<x.length-1;i++){const L=W(x.slice(0,i));if(L>w||/[，。、！？…；：」）]/.test(x[i])||/[「（]/.test(x[i-1]))continue;const p=/[，。！？…；：、」]/.test(x[i-1]),sc=Math.abs(L-T)+(p?0:ws.has(i)?w*.32:w*.7);if(sc<bs){bs=sc;b=i}}
+    return b?[x.slice(0,b),...cut(x.slice(b))]:[x]};
+  return o.flatMap(cut).join('\n')};
 const bare=t=>t.replace(/[（）]/g,'');
 const show=(id,v)=>{$(id).hidden=!v};
 function next(){
   const s=queue.shift(); if(!s)return;
   if(Array.isArray(s)){const w=fill(s[0]),t=fill(s[1]);show('box',1);show('next',1);$('who').textContent=w;show('who',w);$('txt').textContent=flow($('txt'),bare(t));{const T=$('txt');T.className='';void T.offsetWidth;T.className=(/^（/.test(t)?'inner ':'')+(/！/.test(t)?'bang':/^（?……/.test(t)?'slow':'')}logs.push([w,bare(t)]);busy=false;return}
   if('bg'in s)setBg(s.bg);if(s.tc)$('tc').textContent=s.tc;if(s.card){$('card')?.remove();$('stage').insertAdjacentHTML('beforeend',`<div id="card"><small>${s.card[0]}</small><b style="font-size:36px">${s.card[1]}</b></div>`);const k=$('card');later(()=>k.remove(),2700)}if(s.mood)mood(s.mood,s.sec||2.6); if('near'in s)$('boy').classList.toggle('near',!!s.near);if('boy'in s)setBoy(s.boy,s.act);if(s.red)redden();if(s.memo){show('box',0);busy=true;return memo(...s.memo)}
+  if(s.away)runOff();else if('boy'in s||'bg'in s||'item'in s)$('away')?.remove();
   if('pv'in s){if(s.pv){setBoy(0);if(s.girl!==undefined){const g=passBox().querySelector('.girl');g.classList.toggle('off',!s.girl);if(s.girl)g.src=`img/g_${s.girl}.webp`}passTo(...s.pv)}else{cancelAnimationFrame(praf);$('play').innerHTML='';show('play',0)}}
   if('fit'in s)fit=s.fit;
   if('item'in s){show('play',s.item);$('play').innerHTML=s.item?`<div id="item" class="${s.item}">${items[s.item]()}</div>`:''}
@@ -345,6 +365,9 @@ const passAt=(t,time=0)=>{pt=t;const P=passBox(),bob=(a)=>Math.sin(time/170+a)*.
   const put=(w,x,sc,y,i,op)=>{const e=P.querySelector(`[data-w=${w}]`);e.style.transform=`translate(${x}%,${y}%) scale(${sc})`;e.style.opacity=op;[...e.children].forEach((c,j)=>c.style.opacity=j==i?1:0)};
   if(t<.8){const q=t/.8,sc=.15*Math.pow(8.4,q),sl=Math.pow(q,4.5);put('he',-3-62*sl,sc,(bob(0)-1)*sc,t>.53?(t>.6?1:3):0,t>.79?0:1);put('pal',-3-27*sc-85*sl,sc*.93,(bob(2)+1.9)*sc,t>.45?1:0,t>.79?0:1)}
   else{const q=(t-.8)/.2,sc=.62*Math.pow(.42,q),red=cl((t-.87)/.05);put('pal',-22+14*q,sc*.93,(bob(2)+1.9)*sc,2,1);put('he',-2+2*q,sc,(bob(0)-1)*sc,2,1);P.querySelector('[data-w=he]').children[4].style.opacity=red}};
+const runOff=()=>{setBoy(0);$('away')?.remove();$('bg').insertAdjacentHTML('afterend','<div id="away"><i></i><img src="img/f_red.webp" alt="" draggable="false"></div>');const e=$('away'),[sh,im]=e.children,H=$('stage').clientHeight,t0=performance.now();
+  const go=n=>{if(!e.isConnected)return;const t=(n-t0)/1000,q=Math.min(1,t/3.4),k=1-Math.pow(1-q,1.7),h=H*(.47-.27*k)*(q<1?1:Math.max(.72,1-(t-3.4)*.03)),v=q<1?1:.55,ph=t*(q<1?9.5:5.5),foot=H*(.905-.135*k-(q<1?0:Math.min(.03,(t-3.4)*.0035))),x=$('stage').clientWidth*(.5+.03*k);
+    im.style.cssText=`height:${h}px;left:${x}px;top:${foot-h-Math.abs(Math.sin(ph))*h*.016*v}px;transform:translateX(-50%) rotate(${Math.sin(ph)*1.1*v}deg)`;sh.style.cssText=`left:${x}px;top:${foot}px;width:${h*.36}px;height:${h*.5}px`;requestAnimationFrame(go)};requestAnimationFrame(go)};
 const passTo=(a,b,ms)=>{cancelAnimationFrame(praf);const t0=performance.now(),go=n=>{if(!$('pass'))return;const k=Math.min(1,(n-t0)/ms);passAt(a+(b-a)*k,k<1?n:0);if(k<1)praf=requestAnimationFrame(go)};praf=requestAnimationFrame(go)};
 /* 掉進鏡頭：鏡頭放大、鏡筒隧道、照片飛過、光圈打開 */
 const lerp=(a,b,k)=>a+(b-a)*k, cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -464,7 +487,7 @@ glance(){const p=$('play');show('play',1);p.innerHTML=`<svg id="gauge" viewBox="
 };
 const jar=n=>`<path d="M44 44H156V52C176 62 180 76 180 92V160Q180 182 158 182H42Q20 182 20 160V92C20 76 24 62 44 52Z" fill="#dff3e8" fill-opacity=".25" stroke="#dff3e8" stroke-width="4"/><rect x="38" y="20" width="124" height="26" rx="6" fill="#e9b872"/>`+Array.from({length:Math.min(n,12)},(_,i)=>`<g transform="translate(${28+i%4*36} ${138-(i>>2)*36}) scale(.19) rotate(${[-14,12,4,-6][i%4]} 100 100)"><image href="img/gum.webp" width="200" height="200"/></g>`).join('')+'<path d="M32 84V130" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".5"/>';
 const mode=m=>{$('rec').textContent=m;$('rec').className=m=='REC'?'':'pl'};
-function start(c){run++;slip=[];chapter=c;mode(c>0&&c<LAST?'REC':'PLAY');kept=[];fit=0;$('boy').classList.remove('near','go');if(c>0&&c<LAST)K[c]=kept;if(c==0)K={};put();busy=true;setBoy(0);$('play').innerHTML='';['title','end','opts','play','box'].forEach(i=>show(i,0));show('bar',1);logs.push(['',cn[c]+'　'+sub[c]]);queue=[...chapters[c]];$('stage').classList.remove('fall','side');$('card')?.remove();if(c)$('stage').insertAdjacentHTML('beforeend',`<div id="card"><small>${cn[c]}</small><b>${sub[c]}</b></div>`);const k=$('card');if(k)later(()=>k.remove(),2700);next()}
+function start(c){run++;slip=[];chapter=c;mode(c>0&&c<LAST?'REC':'PLAY');kept=[];fit=0;$('boy').classList.remove('near','go');if(c>0&&c<LAST)K[c]=kept;if(c==0)K={};put();busy=true;setBoy(0);$('away')?.remove();$('play').innerHTML='';['title','end','opts','play','box'].forEach(i=>show(i,0));show('bar',1);logs.push(['',cn[c]+'　'+sub[c]]);queue=[...chapters[c]];$('stage').classList.remove('fall','side');$('card')?.remove();if(c)$('stage').insertAdjacentHTML('beforeend',`<div id="card"><small>${cn[c]}</small><b>${sub[c]}</b></div>`);const k=$('card');if(k)later(()=>k.remove(),2700);next()}
 function endScr(t,p,words,btn,f){['box','bar','play'].forEach(i=>show(i,0));show('end',1);$('end').scrollTop=0;$('eh').textContent=t;$('ep').textContent=p;$('words').innerHTML=words.map(k=>`<li>「${esc(k)}」</li>`).join('');$('again').textContent=btn;$('again').onclick=f}
 function finish(){$('jar').style.display='';$('endph')?.remove();const c=chapter;endScr(sub[c],cn[c]+'，完',kept,'繼續：'+cn[c+1]+'　'+sub[c+1],()=>start(c+1));$('sum').textContent=kept.length?`這一章，有${['','一','兩','三','四'][kept.length]}句話沒說出口：`:'這一章，想說的話你都說了。';$('jar').innerHTML=jar(all().length)}
 function ending(e){['box','bar','opts','play'].forEach(i=>show(i,0));$('play').innerHTML='';setBoy(0);mood(e=='A'?'bright':'say',3);$('fin')?.remove();const F=document.createElement('div');F.id='fin';F.dataset.step='photos';$('stage').append(F);
@@ -481,10 +504,10 @@ function ending(e){['box','bar','opts','play'].forEach(i=>show(i,0));$('play').i
   const title=()=>{F.dataset.step='title';F.innerHTML='<div class="tt'+(A?'':' stop')+'"><b>'+(A?'REC':'STOP')+'</b><strong>那年的你</strong><small></small></div>';F.querySelector('small').textContent=fill(A?'帶子還在轉。\n6.18　{我} 與 {他}':'獻給六月十八日，\n十六歲的 {我}，和十六歲的 {他}。');setTimeout(()=>tap('點一下'),1500)};
   F.onclick=()=>{const t=F.dataset.step;if(t=='photos')drop();else if(t=='title'){F.remove();ended(e)}};drop()}
 function ended(e){seen[e]=1;put();const o=e=='A'?'B':'A',T={A:'結局：一人一半',B:'結局：說完的話'};endScr(T[e],e=='A'?'在這個版本裡，那五個字沒有送出去。':'那些話，終於有地方放了。',[],'走另一個結局',()=>{setBoy(0);show('end',0);show('bar',1);chapter=LAST;fit=0;mode(o=='A'?'REC':'PLAY');queue=[{bg:'dream'},...paths[o]];next()});$('sum').textContent=seen[o]?'兩個結局你都走過了。':'另一個結局還在等你。';$('jar').style.display='none';$('endph')?.remove();$('jar').insertAdjacentHTML('beforebegin','<div id="endph"><div>'+(e=='A'?pic('park')+pic('c_laugh'):pic('gate')+pic('b_laugh'))+'</div></div>')}
-function home(){run++;queue=[];cancelAnimationFrame(praf);$('play').innerHTML='';$('card')?.remove();$('fin')?.remove();$('stage').classList.remove('fall','side');$('boy').classList.remove('dive');cur='';mode('REC');fit=0;$('boy').classList.remove('near','go');['end','box','bar','play','opts'].forEach(i=>show(i,0));show('title',1);setBg('room');setBoy('smile')}
+function home(){run++;queue=[];cancelAnimationFrame(praf);$('play').innerHTML='';$('away')?.remove();$('card')?.remove();$('fin')?.remove();$('stage').classList.remove('fall','side');$('boy').classList.remove('dive');cur='';mode('REC');fit=0;$('boy').classList.remove('near','go');['end','box','bar','play','opts'].forEach(i=>show(i,0));show('title',1);setBg('room');setBoy('smile')}
 const names=()=>{me=$('nMe').value.trim()||'宋珞秦';he=$('nHe').value.trim()||'程瑋光';put()};
 $('nMe').value=me;$('nHe').value=he;$('nMe').onchange=$('nHe').onchange=names;
-$('go').onclick=()=>{names();logs=[];music(true);start(0)};$('chaps').innerHTML=[1,2,3,4,5,6].map(i=>`<button data-c="${i}">${cn[i]}<br>${sub[i]}</button>`).join('');$('chaps').onclick=e=>{const b=e.target.closest('button');if(b){names();logs=[];music(true);start(+b.dataset.c)}};
+$('go').onclick=()=>{names();logs=[];music(true);start(0)};$('chaps').innerHTML=[['hall','b_look','9.18'],['lemurs','b_laugh','6.18'],['d_half','','PM 2:26'],['river','t_smile','8.31'],['station','b_sad','11.--'],['dream','b_offer','--:--']].map((q,i)=>`<button data-c="${i+1}"><span class="th" data-t="${q[2]}" style="background-image:url(img/${q[0]}.webp)">${q[1]?pic(q[1]):''}</span><small>${cn[i+1]}</small><strong>${sub[i+1]}</strong></button>`).join('');$('chaps').onclick=e=>{const b=e.target.closest('button');if(b){names();logs=[];music(true);start(+b.dataset.c)}};
 $('home').onclick=home;$('bHome').onclick=()=>{if($('sure'))return;$('stage').insertAdjacentHTML('beforeend','<div id="sure"><p>要回到首頁嗎？<br>這一章下次會從頭開始。</p><button class="main" id="yHome">回到首頁</button><button class="sub" id="nHome">繼續玩</button></div>');$('yHome').onclick=()=>{$('sure').remove();home()};$('nHome').onclick=()=>$('sure').remove()};$('bSnd').onclick=()=>music(!timer);
 $('bLog').onclick=()=>{$('logs').innerHTML=logs.map(l=>[l[0],bare(l[1])]).map(l=>`<p>${l[0]?`<b>${esc(l[0])}</b>`:''}${esc(l[1])}</p>`).join('');show('log',1);$('log').scrollTop=1e6};$('logX').onclick=()=>show('log',0);
 home();
