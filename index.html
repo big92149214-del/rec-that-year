@@ -272,13 +272,17 @@ const drawPup=(g,k,ph,a=1,um,tilt=0,shade=1)=>{const Q=PT[k],R_=Math.PI/180,fron
   if(um)mir(1,()=>uw('b'));
   /* 背面：手在身體前面，前臂從腰側後面收進去，所以要比腿先畫 */
   if(!front)for(const m of um?[0]:[0,1])mir(m,()=>{at(215,690,1-a*.03*(1+c_(m)),0,a*1.6*c_(m)+.4);im(um?'fwd':'arm')});
-  for(const m of[0,1])mir(m,()=>{const f=ph+m*Math.PI,sw=Math.max(0,-Math.sin(f)),d=a*((front?-40:40)*Math.cos(f)+(front?70:120)*sw+(front?0:-8)),u=1-d*.3/650,l=1-d*.7/466;
-    at(300,1210,u,-a*1.3);im(Q[1]);at(300,1860,l,a*(1.6+sw*2.4));im(Q[2]);at(300,2326,(1+(front?.1:.5)*sw*a)/(u*l),0);im(Q[3])});
+  /* 腳往中線踩（不外八）：大腿、小腿都微微往內收，鞋子保持朝正前方；比較遠的那條腿先畫 */
+  const ki=(Q[4]?2.5:1.9)*a,ko=[0,1].map(m=>{const f=ph+m*Math.PI,sw=Math.max(0,-Math.sin(f));return{m,sw,d:a*((front?-40:40)*Math.cos(f)+(front?70:120)*sw+(front?0:-8))}}).sort((x,y)=>y.d-x.d);
+  for(const{m,sw,d}of ko)mir(m,()=>{const u=1-d*.3/650,l=1-d*.7/466;
+    at(300,1210,u,ki);im(Q[1]);at(300,1860,l,ki*.1);im(Q[2]);at(300,2326,(1+(front?.1:.5)*sw*a)/(u*l),front?11:-ki*1.1);im(Q[3])});
   if(Q[4]){g.save();at(402,1190,1,a*1.6*Math.sin(ph));im(Q[4]);g.restore()}
   if(front)for(const m of[0,1])mir(m,()=>{at(215,690,1-a*.05*(1+c_(m)),0,a*2.6*c_(m)+.6);im('arm')});
   if(um)mir(1,()=>im('hld'));
   im(Q[0]);if(um)mir(1,()=>uw('f'))};
-const setP=(g,k,x,foot,h,ph,a=1,um,tilt,wet)=>{const z=h/2265;
+/* 身高：他 180、我 150，畫面上差距收斂一點 */
+const HT={he:1.07,me:.93};
+const setP=(g,k,x,foot,h,ph,a=1,um,tilt,wet)=>{const z=h/2265*(HT[k]||1);
   if(wet){g.save();const al=g.globalAlpha;g.globalAlpha=al*.15;g.translate(x,foot);g.scale(z,-z*.5);g.translate(-402,-2430);drawPup(g,k,ph,a,um,tilt,0);g.restore()}
   g.save();g.translate(x,foot-Math.abs(Math.sin(ph))*20*z*a);g.rotate(Math.sin(ph)*.7*a*Math.PI/180);g.scale(z,z);g.translate(-402,-2450);drawPup(g,k,ph,a,um,tilt);g.restore()};
 /* 換格：所有分格都畫在同一張畫布，不再一直換圖 */
