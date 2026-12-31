@@ -27,7 +27,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;min-height:44px;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--candy);outline-offset:2px}
 [hidden]{display:none!important}
-#stage{position:relative;height:100%;max-width:520px;margin:auto;overflow:hidden;background:#c9c6b8;user-select:none;-webkit-user-select:none}
+#stage{position:relative;height:100%;max-width:520px;margin:auto;overflow:hidden;overflow:clip;background:#c9c6b8;user-select:none;-webkit-user-select:none}
 .fill,.fill>svg{position:absolute;inset:0;width:100%;height:100%}
 #bg{transition:opacity .6s}
 #boy{position:absolute;left:50%;bottom:0;width:min(118%,76vh);transform:translateX(-50%);opacity:0;transition:opacity .6s;pointer-events:none}
@@ -771,6 +771,7 @@ const names=()=>{me=$('nMe').value.trim()||'宋珞秦';he=$('nHe').value.trim()|
 $('nMe').value=me;$('nHe').value=he;$('nMe').onchange=$('nHe').onchange=names;
 $('go').onclick=()=>{names();logs=[];music(true);start(0)};$('chaps').innerHTML=['9.03','6.18','PM 2:26','8.31','12.03','--:--'].map((t,i)=>`<button data-c="${i+1}"><span class="th" data-t="${t}" style="background-image:url(img/th${i+1}.webp?8c014fc4)"></span><small>${cn[i+1]}</small><strong>${sub[i+1]}</strong></button>`).join('');$('chaps').onclick=e=>{const b=e.target.closest('button');if(b){names();logs=[];music(true);start(+b.dataset.c)}};
 $('home').onclick=home;$('bHome').onclick=()=>{if($('sure'))return;$('stage').insertAdjacentHTML('beforeend','<div id="sure"><p>要回到首頁嗎？<br>這一章下次會從頭開始。</p><button class="main" id="yHome">回到首頁</button><button class="sub" id="nHome">繼續玩</button></div>');$('yHome').onclick=()=>{$('sure').remove();home()};$('nHome').onclick=()=>$('sure').remove()};$('bSnd').onclick=()=>music(!timer);
+$('stage').addEventListener('scroll',e=>{const t=$('stage');if(e.target==t&&(t.scrollTop||t.scrollLeft)){t.scrollTop=0;t.scrollLeft=0}});
 $('bLog').onclick=()=>{$('logs').innerHTML=logs.map(l=>[l[0],bare(l[1])]).map(l=>`<p>${l[0]?`<b>${esc(l[0])}</b>`:''}${esc(l[1].replace(/([，。！？…」—])\n/g,'$1'))}</p>`).join('');show('log',1);$('log').scrollTop=1e6};$('logX').onclick=()=>show('log',0);
 home();
 if(TEST){
